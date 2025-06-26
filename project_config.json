@@ -1,0 +1,41 @@
+{
+  "stacks": {
+    "msk_serverless_stack_name": "MSKServerlessStack",
+    "firehose_to_s3_stack_name": "FirehoseToS3Stack",
+    "sm_feature_store_stack_name": "SMFeatureStoreStack",
+    "flink_stack_name": "FlinkStack"
+  },
+  "vpc": {
+    "cidr_range": "10.0.0.0/16",
+    "cidr_mask": 24
+  },
+  "bastion_host": {
+    "instance_type": "t3.2xlarge"
+  },
+  "msk": {
+    "cluster_id": "ServerlessKafkaCluster",
+    "cluster_name": "ServerlessKafkaCluster",
+    "topics": {
+      "input_topic": "input_topic",
+      "output_topic": "output_topic"
+    }
+  },
+  "flink": {
+    "application_name": "demo-flink-app-cdk",
+    "artifact_bucket_name": "demo-bucket-flink-artifacts-235316",
+    "jar_file_name": "kafka-connectors-1.0.jar"
+  },
+  "firehose": {
+    "buffering_hints": {
+      "intervalInSeconds": 60,
+      "sizeInMBs": 1
+    }
+  },
+  "feature_store": {
+    "feature_group_name": "feature-vector-group",
+    "lambda": {
+      "function_event_source_batch_size": 10,
+      "consumer_group_id": "FeatureStoreGroup"
+    }
+  }
+}
